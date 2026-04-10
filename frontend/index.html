@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Bus Tracking & Commute Optimization</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-card">
+          <p class="eyebrow">Student-first transit intelligence</p>
+          <h1>Smart Commute Control</h1>
+          <p class="muted">
+            Live buses, leave-now guidance, recovery suggestions, and route operations in one dashboard.
+          </p>
+        </div>
+
+        <section class="panel">
+          <label for="routeSelect">Route</label>
+          <select id="routeSelect"></select>
+          <div class="action-row">
+            <button id="locateBtn">Locate Me</button>
+            <button id="toggleTrackingBtn" class="secondary">Pause Tracking</button>
+          </div>
+          <div class="action-row">
+            <button id="checkInBtn">Check-in</button>
+            <button id="divertBtn" class="secondary">Change Route</button>
+          </div>
+          <button id="emergencyBtn" class="danger">Emergency</button>
+        </section>
+
+        <section class="panel stat-grid">
+          <article>
+            <span class="label">Bus</span>
+            <strong id="busId">-</strong>
+            <small id="busSpeed">Speed: -</small>
+          </article>
+          <article>
+            <span class="label">Next ETA</span>
+            <strong id="nextEta">-</strong>
+            <small id="nextStop">Next stop: -</small>
+          </article>
+          <article>
+            <span class="label">Nearest Stop</span>
+            <strong id="nearestStop">-</strong>
+            <small id="leaveNow">Leave now: -</small>
+          </article>
+          <article>
+            <span class="label">Crowd</span>
+            <strong id="crowdLevel">-</strong>
+            <small id="bestOption">Best option: -</small>
+          </article>
+        </section>
+
+        <section class="panel">
+          <div class="section-header">
+            <h2>Transport Comparison</h2>
+            <span id="arrivalEstimate" class="badge">Arrival: -</span>
+          </div>
+          <div id="transportOptions" class="transport-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="section-header">
+            <h2>Alerts</h2>
+            <span class="badge">Live</span>
+          </div>
+          <div id="alertsList" class="alerts-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="section-header">
+            <h2>Analytics</h2>
+            <span class="badge">Ops</span>
+          </div>
+          <div id="analyticsSummary" class="analytics-box"></div>
+        </section>
+      </aside>
+
+      <main class="map-area">
+        <div id="map"></div>
+        <section class="confidence-panel">
+          <div>
+            <p class="eyebrow">Commute confidence</p>
+            <h2>Prevent students from being late</h2>
+          </div>
+          <div class="metric-strip">
+            <div>
+              <span>Recommended Action</span>
+              <strong id="recommendedAction">Track the nearest bus</strong>
+            </div>
+            <div>
+              <span>Recovery Plan</span>
+              <strong id="recoveryPlan">Waiting for route data</strong>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="./config.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
